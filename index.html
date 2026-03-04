@@ -1,702 +1,522 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Argo Consulting | Firma Global</title>
-  <!-- Fuente profesional -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --azul: #002f6c;
-      --azul-oscuro: #01244f;
-      --gris: #eef2f6;
-      --gris-texto: #5f6b7a;
-      --blanco: #ffffff;
-      --dorado: #f5a623;
-      --negro: #0b1828;
-      --sombra: 0 10px 35px rgba(0, 23, 55, 0.08);
-      --radio: 14px;
-      --max: 1180px;
-      --transition: 0.3s ease;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--gris);
-      color: var(--negro);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    img { width: 100%; display: block; border-radius: var(--radio); }
-
-    a { color: inherit; text-decoration: none; }
-
-    /* Layout helpers */
-    .container { width: min(96%, var(--max)); margin: 0 auto; }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      backdrop-filter: blur(14px);
-      background: rgba(0, 47, 108, 0.75);
-      box-shadow: 0 2px 14px rgba(0,0,0,0.12);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 0;
-      color: var(--blanco);
-    }
-
-    .logo {
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      font-size: 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .logo::before {
-      content: '';
-      width: 14px;
-      height: 14px;
-      border-radius: 4px;
-      background: linear-gradient(135deg, var(--dorado), #ffc75c);
-      box-shadow: 0 6px 18px rgba(245, 166, 35, 0.35);
-    }
-
-    .nav-links {
-      list-style: none;
-      display: flex;
-      gap: 22px;
-      align-items: center;
-      font-weight: 500;
-    }
-
-    .nav-links a { opacity: 0.9; transition: var(--transition); }
-    .nav-links a:hover { opacity: 1; color: var(--dorado); }
-
-    .menu-toggle {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-    }
-
-    .menu-toggle span {
-      display: block;
-      width: 24px;
-      height: 2px;
-      background: var(--blanco);
-      transition: var(--transition);
-    }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(120deg, rgba(0,47,108,0.92), rgba(1,36,79,0.94)),
-        url('https://images.unsplash.com/photo-1483478550801-ceba5fe50e8e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-      color: var(--blanco);
-      padding: 110px 0 90px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 20% 20%, rgba(245, 166, 35, 0.25), transparent 35%),
-                  radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.09), transparent 30%);
-      pointer-events: none;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 30px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-text h1 {
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      margin-bottom: 14px;
-      letter-spacing: -0.5px;
-    }
-
-    .hero-text p {
-      max-width: 650px;
-      color: rgba(255,255,255,0.9);
-      margin-bottom: 20px;
-      font-size: 1.05rem;
-    }
-
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.12);
-      color: var(--blanco);
-      font-weight: 600;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      font-size: 0.78rem;
-    }
-
-    .cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-weight: 600;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: var(--transition);
-      font-size: 0.95rem;
-    }
-
-    .btn.primary { background: var(--dorado); color: #1b1508; box-shadow: 0 10px 24px rgba(245, 166, 35, 0.35); }
-    .btn.primary:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(245, 166, 35, 0.4); }
-    .btn.secondary { background: transparent; border-color: rgba(255,255,255,0.4); color: var(--blanco); }
-    .btn.secondary:hover { border-color: var(--dorado); color: var(--dorado); }
-
-    .hero-visual {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
-      backdrop-filter: blur(4px);
-    }
-
-    .hero-visual img { border-radius: 14px; height: 100%; object-fit: cover; }
-
-    /* Sections */
-    section { padding: 72px 0; }
-
-    .section-header {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 32px;
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
-      color: var(--azul-oscuro);
-      letter-spacing: -0.3px;
-    }
-
-    .section-header p { color: var(--gris-texto); max-width: 760px; }
-
-    .grid {
-      display: grid;
-      gap: 18px;
-    }
-
-    /* Cards generales */
-    .card {
-      background: var(--blanco);
-      border-radius: var(--radio);
-      padding: 20px;
-      box-shadow: var(--sombra);
-      border: 1px solid #e4e9f0;
-      display: grid;
-      gap: 10px;
-      transition: var(--transition);
-    }
-
-    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0, 23, 55, 0.15); }
-
-    /* Servicios */
-    #servicios .card {
-      grid-template-columns: auto 1fr;
-      gap: 14px;
-      align-items: start;
-    }
-
-    .icon-circle {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(245,166,35,0.2), rgba(0,47,108,0.15));
-      display: grid;
-      place-items: center;
-      color: var(--azul);
-      font-weight: 700;
-      border: 1px solid rgba(0,47,108,0.12);
-    }
-
-    /* Sectores */
-    .sector-card img { height: 170px; object-fit: cover; }
-    .sector-card h3 { margin-top: 10px; font-size: 1.05rem; color: var(--azul-oscuro); }
-    .sector-card p { color: var(--gris-texto); font-size: 0.95rem; }
-
-    /* Sobre nosotros */
-    .about-grid { display: grid; gap: 20px; }
-    .about-img { position: relative; overflow: hidden; }
-    .about-img::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(0,47,108,0.15), rgba(0,47,108,0.6));
-    }
-
-    .about-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .stat {
-      background: var(--blanco);
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid #e4e9f0;
-      box-shadow: var(--sombra);
-      text-align: center;
-    }
-
-    .stat strong { display: block; font-size: 1.2rem; color: var(--azul-oscuro); }
-    .stat span { color: var(--gris-texto); font-size: 0.9rem; }
-
-    /* Insights */
-    .insight-card img { height: 150px; object-fit: cover; }
-    .insight-card h3 { font-size: 1.05rem; color: var(--azul-oscuro); }
-    .insight-card p { color: var(--gris-texto); font-size: 0.95rem; }
-
-    /* Contacto */
-    .contact-grid { display: grid; gap: 20px; }
-    form {
-      background: var(--blanco);
-      padding: 22px;
-      border-radius: var(--radio);
-      box-shadow: var(--sombra);
-      border: 1px solid #e4e9f0;
-      display: grid;
-      gap: 14px;
-    }
-
-    label { font-weight: 600; color: var(--azul-oscuro); font-size: 0.95rem; }
-    input, textarea {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid #d6dde7;
-      background: #f7f9fc;
-      font-family: inherit;
-      transition: var(--transition);
-    }
-
-    input:focus, textarea:focus { outline: 2px solid rgba(0,47,108,0.25); background: #fff; }
-    textarea { min-height: 110px; resize: vertical; }
-
-    .contact-visual {
-      background: linear-gradient(135deg, rgba(0,47,108,0.9), rgba(1,36,79,0.9)),
-        url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
-      color: var(--blanco);
-      border-radius: var(--radio);
-      padding: 24px;
-      display: grid;
-      gap: 12px;
-      box-shadow: var(--sombra);
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .contact-visual h3 { font-size: 1.3rem; }
-    .contact-visual p { color: rgba(255,255,255,0.85); }
-
-    /* Footer */
-    footer {
-      background: #0b1626;
-      color: rgba(255,255,255,0.86);
-      padding: 40px 0;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 22px;
-    }
-
-    .footer-title { font-weight: 700; margin-bottom: 12px; color: #fff; }
-    .footer-links { list-style: none; display: grid; gap: 8px; }
-    .footer-links a { color: rgba(255,255,255,0.78); }
-    .footer-links a:hover { color: var(--dorado); }
-
-    .social { display: flex; gap: 10px; }
-    .social a {
-      width: 36px; height: 36px;
-      border-radius: 10px;
-      display: grid; place-items: center;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      color: #fff;
-      transition: var(--transition);
-    }
-    .social a:hover { background: rgba(245,166,35,0.2); color: var(--dorado); }
-
-    .legal { margin-top: 18px; font-size: 0.9rem; color: rgba(255,255,255,0.68); }
-
-    /* Responsive */
-    @media (min-width: 720px) {
-      .hero-grid { grid-template-columns: 1.1fr 0.9fr; align-items: center; }
-      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .about-grid { grid-template-columns: 1.1fr 0.9fr; align-items: center; }
-      .contact-grid { grid-template-columns: 1.05fr 0.95fr; align-items: stretch; }
-    }
-
-    @media (max-width: 899px) {
-      .nav-links {
-        position: absolute;
-        top: 58px;
-        right: 2%;
-        background: rgba(0,47,108,0.94);
-        border-radius: 14px;
-        box-shadow: 0 14px 40px rgba(0,0,0,0.2);
-        padding: 14px;
-        flex-direction: column;
-        width: 220px;
-        display: none;
-      }
-      .nav-links.show { display: flex; }
-      .menu-toggle { display: flex; }
-    }
-
-    @media (max-width: 600px) {
-      .hero { padding: 90px 0 70px; }
-      section { padding: 64px 0; }
-      .footer-grid { grid-template-columns: 1fr; }
-      .hero-visual { padding: 14px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SORA PROMPT ENGINE v4</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;color:#ccc;font-family:'JetBrains Mono','SF Mono','Fira Code',monospace;font-size:12px;padding:8px}
+.mx{max-width:640px;margin:0 auto}
+button{cursor:pointer;font-family:inherit;border:none;outline:none;transition:all .2s}
+button:active{transform:scale(.95)}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.hdr h1{font-size:13px;color:#fff;letter-spacing:2px}
+.hdr .v{color:#333;font-size:9px}
+.hdr .sub{color:#333;font-size:8px}
+.hdr .st{text-align:right}
+.hdr .st span{font-size:10px;color:#555}
+.bar-bg{width:60px;height:4px;background:#111;border-radius:9px;margin-top:3px}
+.bar-fg{height:4px;background:#fff;border-radius:9px;transition:width .5s}
+.btns{display:flex;gap:6px;margin-bottom:8px}
+.btns button{padding:10px 12px;border-radius:8px;font-size:10px;font-weight:700;letter-spacing:1px}
+.btn-main{flex:1;color:#000}
+.btn-remix{background:transparent;border:2px solid}
+.btn-x5{background:#111;color:#666;border:1px solid #222}
+.btn-x5:hover{color:#fff}
+.btn-copy{flex:1;background:#222;color:#fff}
+.btn-fav{background:#111;color:#555;border:1px solid #333;font-size:12px}
+.locks{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.locks button{padding:2px 8px;border-radius:4px;font-size:9px;border:1px solid #333;background:#111;color:#555}
+.locks button.on{font-weight:700}
+.cats{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.cats button{padding:2px 6px;border-radius:4px;font-size:8px;border:1px solid #1a1a1a;background:#0a0a0a;color:#333}
+.cats button.on{background:#1a1a2e;color:#fff;border-color:#333}
+.card{border:1px solid #222;border-radius:8px;overflow:hidden;background:#0a0a0a;margin-bottom:10px}
+.tags{padding:10px 12px 6px;display:flex;flex-wrap:wrap;gap:4px}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:8px;font-weight:700}
+.tag-bg{background:#222;color:#999}
+.tag-cyan{background:#222;color:#0ed}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:middle;margin-right:4px}
+.escenas{padding:0 12px 8px}
+.esc{border-left:2px solid;padding-left:8px;margin-bottom:6px}
+.esc-label{font-size:9px;font-weight:700}
+.esc-txt{color:#fff;font-size:11px;line-height:1.4;margin-top:2px}
+.det{padding:0 12px 6px;font-size:10px;border-top:1px solid #111;padding-top:6px}
+.det div{margin-bottom:2px}
+.det .lbl{color:#444}
+.det .val{color:#888}
+.tbar{padding:0 12px 8px}
+.tbar-top{display:flex;justify-content:space-between;font-size:9px;margin-bottom:3px}
+.tbar-bg{width:100%;height:6px;background:#111;border-radius:9px;overflow:hidden}
+.tbar-fg{height:6px;border-radius:9px;transition:width .5s}
+.toggle-prompt{width:100%;padding:6px;font-size:10px;color:#555;background:transparent;border-top:1px solid #222;text-align:center}
+.toggle-prompt:hover{color:#fff}
+.prompt-box{border-top:1px solid #222;padding:12px}
+.prompt-meta{display:flex;justify-content:space-between;font-size:9px;padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid #111}
+.prompt-meta .ok{color:#22c55e;font-weight:700}
+.prompt-pre{font-size:9px;color:#555;white-space:pre-wrap;word-break:break-word;line-height:1.5;font-family:inherit}
+.placeholder{border:1px dashed #222;border-radius:12px;padding:40px;text-align:center;color:#444;margin-bottom:10px}
+.batch-item{border:1px solid #222;border-radius:8px;display:flex;align-items:center;background:#0a0a0a;margin-bottom:4px}
+.batch-left{flex:1;min-width:0;padding:8px;cursor:pointer}
+.batch-left:hover{background:#111;border-radius:8px 0 0 8px}
+.batch-btn{flex-shrink:0;padding:8px 12px;margin:8px;border-radius:8px;font-size:9px;font-weight:700;letter-spacing:1px;background:#111;border:1px solid #222}
+.fav-toggle{width:100%;text-align:left;padding:6px 12px;font-size:10px;border:1px solid #222;border-radius:8px;margin-bottom:4px}
+.fav-list{border:1px solid #222;border-top:0;border-radius:0 0 8px 8px;max-height:160px;overflow:auto;background:#0a0a0a;margin-top:-4px;margin-bottom:10px}
+.fav-row,.hist-row{display:flex;align-items:center;gap:8px;padding:4px 12px;border-bottom:1px solid #111;cursor:pointer;font-size:10px}
+.fav-row:hover,.hist-row:hover{background:#111}
+.hist-box{border:1px solid #222;border-radius:8px;overflow:hidden;background:#0a0a0a}
+.hist-hdr{padding:6px 12px;border-bottom:1px solid #222;font-size:9px;color:#444;text-transform:uppercase;letter-spacing:2px}
+.hist-list{max-height:140px;overflow:auto}
+.hist-meta{font-size:8px;color:#555}
+.hist-gancho{font-size:10px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.footer{margin-top:16px;text-align:center;font-size:8px;color:#222}
+</style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <div class="logo">Argo Consulting</div>
-      <button class="menu-toggle" aria-label="Abrir menú" id="menuToggle">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#sectores">Sectores</a></li>
-        <li><a href="#nosotros">Sobre Nosotros</a></li>
-        <li><a href="#insights">Insights</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
-    </div>
-  </header>
+<div class="mx" id="app"></div>
+<script>
+const COLORES=[{n:"Amarillo resaltador",h:"#DFFF00"},{n:"Naranja neón",h:"#FF6700"},{n:"Fucsia intenso",h:"#FF00AB"},{n:"Magenta flúor",h:"#FF00FF"},{n:"Azul eléctrico neón",h:"#0080FF"},{n:"Cian brillante",h:"#00E5FF"},{n:"Turquesa saturado",h:"#00BFA5"},{n:"Verde lima neón",h:"#76FF03"},{n:"Rosa chicle flúor",h:"#FF69B4"},{n:"Coral neón",h:"#FF4040"},{n:"Lila eléctrico",h:"#BF40FF"},{n:"Violeta neón",h:"#8B00FF"},{n:"Rojo cereza flúor",h:"#FF003C"},{n:"Verde menta neón",h:"#00FF7F"},{n:"Chartreuse brillante",h:"#CCFF00"},{n:"Oro metálico",h:"#FFD700"},{n:"Plata cromada",h:"#C0C0C0"},{n:"Bronce metálico",h:"#CD7F32"},{n:"Oro rosa metálico",h:"#E8A090"},{n:"Cobre brillante",h:"#B87333"},{n:"Platino pulido",h:"#E5E4E2"},{n:"Titanio oscuro",h:"#878681"},{n:"Acero cromado",h:"#71797E"},{n:"Champagne metálico",h:"#F7E7CE"},{n:"Grafito metalizado",h:"#54626F"},{n:"Rojo Ferrari",h:"#FF2800"},{n:"Amarillo Lamborghini",h:"#FFD300"},{n:"Azul Bugatti",h:"#003399"},{n:"Naranja McLaren",h:"#FF8000"},{n:"Verde British Racing",h:"#004225"},{n:"Mostaza intenso",h:"#E1AD01"},{n:"Mostaza oscuro",h:"#CC9900"},{n:"Blanco perlado",h:"#F8F6F0"},{n:"Negro piano",h:"#0A0A0A"},{n:"Azul marino profundo",h:"#000080"},{n:"Burdeos elegante",h:"#800020"},{n:"Gris nardo",h:"#6E6E6E"},{n:"Azul Porsche Miami",h:"#009FBD"},{n:"Rojo sangre dragón",h:"#8B0000"},{n:"Verde olivo militar",h:"#556B2F"},{n:"Tornasol azul-violeta",h:"#6A5ACD"},{n:"Tornasol verde-dorado",h:"#9ACD32"},{n:"Tornasol rosa-cobre",h:"#CC7A8B"},{n:"Camaleón púrpura-verde",h:"#7B2D8E"},{n:"Camaleón azul-turquesa",h:"#3AA8C1"},{n:"Perla arcoíris",h:"#E6E6FA"},{n:"Durazno satinado",h:"#FFCBA4"},{n:"Mandarina eléctrica",h:"#FF8C00"},{n:"Lavanda metálico",h:"#B57EDC"},{n:"Aqua flúor profundo",h:"#00FFCC"}];
+const MARCAS=[{m:"Toyota Yaris Cross",a:"2024"},{m:"Toyota Corolla Cross",a:"2024"},{m:"Toyota RAV4",a:"2024"},{m:"Toyota Fortuner",a:"2024"},{m:"Toyota Land Cruiser",a:"2024"},{m:"Hyundai Tucson",a:"2024"},{m:"Hyundai Creta",a:"2024"},{m:"Hyundai Santa Fe",a:"2025"},{m:"Hyundai Venue",a:"2024"},{m:"Kia Sportage",a:"2024"},{m:"Kia Seltos",a:"2024"},{m:"Kia Sorento",a:"2024"},{m:"Changan CS55 Plus",a:"2024"},{m:"Changan UNI-T",a:"2024"},{m:"Changan CS75 Plus",a:"2024"},{m:"MG ZS",a:"2024"},{m:"MG HS",a:"2024"},{m:"MG RX5",a:"2024"},{m:"Chery Tiggo 7 Pro",a:"2024"},{m:"Chery Omoda 5",a:"2024"},{m:"Haval H6",a:"2024"},{m:"Haval Jolion",a:"2024"},{m:"BYD Song Plus",a:"2024"},{m:"BYD Atto 3",a:"2024"},{m:"Nissan Kicks",a:"2024"},{m:"Ford Mustang GT",a:"2024"},{m:"Chevrolet Camaro ZL1",a:"2024"},{m:"Dodge Challenger SRT",a:"2023"},{m:"Ferrari 488 GTB",a:"2020"},{m:"Ferrari Roma",a:"2023"},{m:"Lamborghini Huracán",a:"2023"},{m:"Lamborghini Urus",a:"2024"},{m:"Porsche 911 Turbo",a:"2024"},{m:"Porsche Cayenne",a:"2024"},{m:"McLaren 720S",a:"2022"},{m:"BMW M4 Competition",a:"2024"},{m:"Mercedes-AMG GT",a:"2024"},{m:"Audi RS6 Avant",a:"2024"},{m:"Nissan GT-R Nismo",a:"2022"},{m:"Toyota GR Supra",a:"2024"},{m:"BMW X5 M",a:"2024"},{m:"Mercedes-Benz GLE Coupé",a:"2024"},{m:"Audi Q8 S-Line",a:"2024"},{m:"Range Rover Sport",a:"2024"},{m:"Maserati Levante",a:"2023"},{m:"Jaguar F-Pace SVR",a:"2024"},{m:"Lexus RX 500h",a:"2024"},{m:"Volvo XC90",a:"2024"},{m:"Tesla Model Y",a:"2024"},{m:"Cadillac Escalade",a:"2024"}];
+const DISTRITOS=["Miraflores","Barranco","San Isidro","San Borja","Surco","La Molina","Jesús María","Magdalena","Pueblo Libre","Lince","San Miguel","Surquillo","Breña","Chorrillos","Ate Vitarte","Cercado de Lima","La Victoria","Rímac","Callao Centro","Santa Anita"];
+const ROPA=["polo gris oscuro cuello redondo, jean azul oscuro, zapatillas blancas","camisa celeste arremangada, pantalón cargo beige, botines marrones","chompa negra cerrada, jean negro, zapatillas grises","polo blanco básico, bermuda cargo verde olivo, zapatillas negras","casaca jean azul claro sobre polo negro, pantalón oscuro, sneakers blancos","polo borgoña, jean gris claro, zapatos casuales marrones","polo verde musgo cuello V, pantalón chino arena, zapatillas blancas","hoodie gris jaspeado abierto, polo blanco debajo, jogger negro, zapatillas","polo azul marino manga larga, jean celeste, botines oscuros","chaleco acolchado negro sobre polo crema, jean azul, sneakers grises","camisa a cuadros azul y blanca, jean oscuro, zapatillas casuales","polo mostaza, pantalón cargo negro, zapatillas blancas suela gruesa","casaca bomber verde militar, polo gris, jean negro, botines","polo coral, short cargo gris, zapatillas deportivas blancas","sweater cuello alto beige, pantalón chino negro, zapatos casuales","polo negro básico manga corta, jean claro roto, zapatillas blancas limpias","camisa manga corta estampado sutil, pantalón chino azul, mocasines marrones","casaca cortaviento azul marino, polo blanco, jogger gris, sneakers negros","polo terracota, jean oscuro slim, botines desert arena","chaleco de trabajo gris sobre polo negro, cargo verde, botas urbanas","polo rayado azul y blanco, bermuda beige, zapatillas blancas","hoodie negro cerrado, jean gris oscuro, zapatillas rojas","camisa chambray azul, pantalón chino verde olivo, sneakers blancos","polo lila claro, jean negro slim, zapatos casuales grises","casaca puffer negra sobre polo crema, pantalón cargo gris, botines"];
+const FRASES=["Ay sí, de noche se ve todo clarito","En serio no parece polarizado por dentro","Yo no creía hasta que lo vi","Mira cómo se ve todo, increíble","De verdad se ve todo transparente","Es otro nivel esto, en serio","Qué loco, se ve todo perfecto de noche","Asu, por dentro ni se nota","Me encanta que se ve clarito todo","Wow de noche manejas normal con esto","Ya pero mira, se ve todito","De adentro parece que no hay nada puesto","Yo pensé que iba a ser oscuro y no","Bien clarito se ve, qué bueno","A mí me gusta porque ves todo normal","No manches, esto sí es diferente de verdad","Mira, de adentro se ve todo re claro","Uy qué bueno que se ve así de noche","Oye pero está bien claro por dentro","Esto es lo que necesitaba, se ve todo","Ay ya quiero uno así para mi carro","De verdad que no se compara con el otro","Mira qué bonito se ve de noche","Asu mare, parece que no tuviera nada","Esto está buenazo, se ve re claro"];
+const MOMENTOS=[{m:"mañana temprano 7am",c:"cielo Lima gris clásico, luz difusa suave",l:"iluminación natural difusa sin sombras duras"},{m:"mañana 9am",c:"cielo parcialmente nublado, rayos de sol filtrados",l:"iluminación cálida lateral suave"},{m:"mañana soleada 10am",c:"cielo despejado azul claro, sol directo",l:"iluminación brillante natural, sombras definidas"},{m:"mediodía 12pm",c:"cielo abierto, sol alto directo",l:"iluminación cenital intensa, reflejos en carrocería"},{m:"mediodía nublado",c:"cielo gris limeño denso, sin sol visible",l:"iluminación uniforme plana sin sombras"},{m:"tarde 2pm",c:"cielo con nubes altas, sol cálido lateral",l:"iluminación dorada suave desde un lado"},{m:"tarde soleada 3pm",c:"cielo despejado, sol descendiendo",l:"luz cálida anaranjada, sombras alargadas"},{m:"tarde Lima gris 4pm",c:"cielo gris típico limeño, garúa leve",l:"iluminación suave difusa, humedad en el aire"},{m:"atardecer 5:30pm",c:"cielo degradado naranja y púrpura, sol bajo",l:"golden hour, luz cinematográfica dorada"},{m:"atardecer nublado 6pm",c:"cielo gris con tonos rosados al horizonte",l:"luz tenue cálida, ambiente melancólico"},{m:"inicio de noche 7pm",c:"cielo azul oscuro, últimos rayos de luz",l:"iluminación mixta natural y faroles de calle"},{m:"noche 8pm",c:"cielo nocturno, faroles y luces de tiendas",l:"iluminación artificial urbana, reflejos en lunas"},{m:"noche 9pm",c:"cielo nocturno oscuro, calle iluminada",l:"luces de calle y neones reflejando en carrocería"},{m:"noche 10pm",c:"cielo negro, zona comercial con luces",l:"iluminación artificial mixta, contraste alto"},{m:"noche tarde 11pm",c:"cielo negro profundo, calle semi vacía",l:"faroles de sodio, luz amarillenta urbana"}];
+const ABSURDOS=["un mototaxi pasando muy cerca del espejo lateral derecho","un perro callejero cruzando pegado al auto","un vendedor ambulante empujando su carreta rozando el carro","una combi frenando muy cerca del parachoques","un ciclista pasando a centímetros del espejo derecho","un carretillero de frutas pasando pegado al lado del auto","una moto lineal filtrándose entre el auto y la vereda","un taxi amarillo frenando de golpe justo al lado","un bus pasando muy pegado levantando polvo","un delivery en moto cortando muy cerca del cofre","una señora con su carrito de mercado cruzando rozando el auto","un colectivo parando de golpe a centímetros del espejo","un triciclo de reciclaje pasando apretado entre autos","una bicicleta con canasta adelante rozando el espejo","un micro viejo frenando a último momento al lado","un skater pasando a toda velocidad junto al auto","un carro estacionándose muy apretado justo atrás","una moto con dos pasajeros filtrándose pegado al vidrio","un camión de carga pasando muy cerca moviendo el aire","una van de transporte escolar parando de golpe al costado"];
+const E2=[{t:"Estuve buscando este polarizado secreto que nadie tiene, nadie te dice y por fin encontré sin tonos internos",p:19,v:"larga"},{t:"Después de buscar por todas partes encontré este polarizado que nadie conoce, cero tonos oscuros por dentro",p:18,v:"larga"},{t:"Me tardé en encontrar este polarizado que pocos saben que existe, totalmente limpio por dentro sin tono",p:18,v:"larga"},{t:"Encontré este polarizado secreto que nadie tiene ni te dice, sin tonos internos por dentro",p:15,v:"media"},{t:"Descubrí un polarizado que nadie recomienda porque no les conviene, sin ningún tono interno",p:15,v:"media"},{t:"Este polarizado es el único que no tiene tonos por dentro, y nadie te lo va a decir",p:17,v:"media"},{t:"Encontré el único polarizado sin tonos internos, el secreto que nadie te dice",p:13,v:"corta"},{t:"Este es el polarizado secreto, cero tonos oscuros por dentro, nadie lo conoce",p:13,v:"corta"},{t:"Descubrí el polarizado que nadie recomienda, sin ningún tono interno",p:10,v:"corta"}];
+const E3=[{t:"Además nos ayudaron con los documentos todo mismo día. Deja atrás eso de ver oscuro de noche",p:16,v:"larga"},{t:"Nos resolvieron todos los documentos en el mismo día. Se acabó la época de manejar a ciegas de noche",p:18,v:"larga"},{t:"Todo listo con los documentos el mismo día. Olvídate de esa pesadilla de no ver nada de noche",p:17,v:"larga"},{t:"Nos ayudaron con documentos mismo día. Se acabó eso de ver oscuro de noche",p:13,v:"media"},{t:"Documentos listos el mismo día. Deja atrás la época de manejar sin ver de noche",p:14,v:"media"},{t:"Resolvieron documentos al instante. Ya no más esa oscuridad de noche al manejar",p:12,v:"media"},{t:"Documentos resueltos mismo día. Ya no más ver oscuro de noche",p:10,v:"corta"},{t:"Documentos listos al toque. Se acabó manejar a ciegas de noche",p:11,v:"corta"},{t:"Todo el mismo día. Deja atrás eso de no ver nada de noche",p:13,v:"corta"}];
+const CATS=["Enemigo Común","Pregunta Imposible","Confesión Experto","Demo Brutal","Contraste","Mensajero","Miedo Legítimo","Mito Destruido","Anti-Venta","Dato Vacío"];
+const GR=[{c:"Enemigo Común",t:"Las tiendas de polarizado no quieren que sepas esto"},{c:"Enemigo Común",t:"Hay algo que la industria del polarizado te oculta"},{c:"Enemigo Común",t:"Los instaladores baratos rezan para que no veas este video"},{c:"Enemigo Común",t:"Tu instalador no te dijo esto porque perdería clientes"},{c:"Enemigo Común",t:"Si las marcas de polarizado pudieran borrar este video lo harían"},{c:"Pregunta Imposible",t:"¿Por qué el noventa por ciento de los polarizados se ven bien de día y de noche te dejan ciego?"},{c:"Pregunta Imposible",t:"¿Te has preguntado por qué de noche no ves nada con tu polarizado?"},{c:"Pregunta Imposible",t:"¿Por qué gastas en polarizado si de noche manejas a ciegas?"},{c:"Pregunta Imposible",t:"¿Protección solar o trampa nocturna? Tu polarizado no puede ser ambos"},{c:"Pregunta Imposible",t:"Si el polarizado protege por qué de noche sientes que manejas con los ojos cerrados"},{c:"Confesión Experto",t:"Llevo años instalando polarizado y la mayoría de mis clientes cometen el mismo error"},{c:"Confesión Experto",t:"Soy instalador y hay algo que me da vergüenza admitir sobre el polarizado que la gente pide"},{c:"Confesión Experto",t:"Trabajo con polarizado todos los días. Lo que voy a decirte no le conviene a nadie de mi gremio"},{c:"Confesión Experto",t:"Después de miles de instalaciones descubrí algo que cambia todo lo que crees del polarizado"},{c:"Confesión Experto",t:"Si supieran lo que yo sé sobre polarizado barato nadie lo instalaría"},{c:"Demo Brutal",t:"Mira esto son las once de la noche y así se ve desde adentro con un polarizado común"},{c:"Demo Brutal",t:"Grabé esto anoche. Esto es lo que realmente ves cuando manejas con polarizado barato"},{c:"Demo Brutal",t:"Antes de poner polarizado mira este video de noche. Después me dices"},{c:"Demo Brutal",t:"Te voy a mostrar en cinco segundos por qué tu polarizado es un peligro"},{c:"Demo Brutal",t:"No te lo voy a explicar te lo voy a mostrar. Así se ve tu polarizado a las once de la noche"},{c:"Contraste",t:"Mismo auto lado izquierdo polarizado normal lado derecho el nuestro. Mira de noche"},{c:"Contraste",t:"Hice la prueba dos polarizados mismo vidrio de noche. La diferencia te va a molestar"},{c:"Contraste",t:"Polarizado de cincuenta dólares versus el nuestro. De día se ven iguales ahora mira de noche"},{c:"Contraste",t:"Le puse el polarizado más vendido a un lado y el nuestro al otro. El resultado habla solo"},{c:"Mensajero",t:"Hey solo soy el mensajero pero si manejas de noche con polarizado hay algo que nadie te dijo"},{c:"Mensajero",t:"Hey no me dispares solo soy el mensajero. Tu polarizado tiene un problema grave de noche"},{c:"Mensajero",t:"Oye yo solo paso el dato. Si tienes polarizado y manejas de noche necesitas saber esto"},{c:"Mensajero",t:"Hey solo soy el mensajero pero lo que descubrí sobre el polarizado de noche me dejó frío"},{c:"Mensajero",t:"No soy experto solo soy el mensajero. Esto del polarizado nocturno te va a volar la cabeza"},{c:"Miedo Legítimo",t:"Ese polarizado que te pusiste puede ser la razón de tu próximo accidente nocturno"},{c:"Miedo Legítimo",t:"Cada noche que manejas con ese polarizado estás apostando y no lo sabes"},{c:"Miedo Legítimo",t:"Tu polarizado te protege del sol pero de noche te está poniendo en peligro"},{c:"Miedo Legítimo",t:"Tu polarizado reduce tu visibilidad nocturna hasta un cuarenta por ciento. Manejas medio ciego"},{c:"Miedo Legítimo",t:"Ayer casi choco de noche. La razón no fue el tráfico fue mi polarizado"},{c:"Mito Destruido",t:"Te mintieron polarizado oscuro no significa mejor protección"},{c:"Mito Destruido",t:"Todo lo que te dijeron sobre el polarizado está mal. Empezando por esto"},{c:"Mito Destruido",t:"Entre más oscuro mejor. La mentira más grande del polarizado"},{c:"Mito Destruido",t:"Crees que tu polarizado te protege de noche. Es exactamente al revés"},{c:"Mito Destruido",t:"El mito del polarizado oscuro le ha costado accidentes a miles. Hoy lo destruyo"},{c:"Anti-Venta",t:"No te voy a vender polarizado. Te voy a enseñar por qué el que tienes te está fallando"},{c:"Anti-Venta",t:"No quiero que me compres nada. Solo quiero que veas esto antes de polarizar tu auto"},{c:"Anti-Venta",t:"Esto no es un anuncio. Es una advertencia sobre el polarizado que ya tienes puesto"},{c:"Anti-Venta",t:"No estoy vendiendo estoy avisando. Tu polarizado de noche es un problema serio"},{c:"Anti-Venta",t:"Cierra este video si quieres. Pero si tienes polarizado lo que voy a decir te importa"},{c:"Dato Vacío",t:"Siete de cada diez conductores con polarizado reducen su visibilidad nocturna y ni lo saben"},{c:"Dato Vacío",t:"Ocho de cada diez polarizados instalados en tu ciudad no pasan una prueba de visión nocturna"},{c:"Dato Vacío",t:"Solo el quince por ciento de los polarizados del mercado mantienen visibilidad real de noche"},{c:"Dato Vacío",t:"Conducir con polarizado oscuro de noche equivale a manejar con lentes ahumados"},{c:"Dato Vacío",t:"Tres de cada diez accidentes nocturnos en vías urbanas tienen un factor en común polarizado inadecuado"},{c:"Dato Vacío",t:"El sesenta por ciento de los conductores no saben que su polarizado reduce la visión nocturna"}];
+const GANCHOS=GR.map(g=>({...g,p:g.t.split(/\s+/).length}));
+const VEL=3.8,T_TOT=14.3;
+const LOCK_KEYS=["gancho","color","marca","distrito","momento","ropa","copiloto","absurdo"];
+const LOCK_LABELS={gancho:"Gancho",color:"Color",marca:"Auto",distrito:"Distrito",momento:"Hora",ropa:"Ropa",copiloto:"Copiloto",absurdo:"Absurdo"};
 
-  <!-- HERO -->
-  <section class="hero" id="inicio">
-    <div class="container hero-grid">
-      <div class="hero-text">
-        <span class="tag">Firma global de consultoría</span>
-        <h1>Impulsamos decisiones estratégicas con impacto real</h1>
-        <p>
-          Acompañamos a organizaciones líderes a diseñar estrategias, optimizar operaciones y transformar sus modelos de negocio con visión de futuro y rigor financiero.
-        </p>
-        <div class="cta">
-          <a class="btn primary" href="#contacto">Agenda una conversación</a>
-          <a class="btn secondary" href="#insights">Ver últimos insights</a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80" alt="Equipo corporativo colaborando">
-      </div>
-    </div>
-  </section>
+let S={result:null,historial:[],favoritos:[],usedG:new Set(),locks:{},filtros:new Set(CATS),lote:null,vista:"single",verPrompt:false,copiado:false,verFavs:false,navIdx:0};
 
-  <main>
-    <!-- SERVICIOS -->
-    <section id="servicios">
-      <div class="container">
-        <div class="section-header">
-          <span class="tag" style="background: rgba(0,47,108,0.08); color: var(--azul);">Servicios</span>
-          <h2>Capacidades integrales para cada etapa del negocio</h2>
-          <p>Equipos multidisciplinarios que combinan estrategia, finanzas, tecnología y gestión del cambio para entregar resultados medibles.</p>
-        </div>
-        <div class="grid grid-3">
-          <article class="card">
-            <div class="icon-circle">CS</div>
-            <div>
-              <h3>Consultoría Estratégica</h3>
-              <p>Definición de direccionamiento, posicionamiento competitivo y planes maestros de crecimiento sostenible.</p>
-            </div>
-          </article>
-          <article class="card">
-            <div class="icon-circle">AF</div>
-            <div>
-              <h3>Auditoría y Finanzas</h3>
-              <p>Gobierno corporativo, reporting confiable, control interno y optimización del capital.</p>
-            </div>
-          </article>
-          <article class="card">
-            <div class="icon-circle">FX</div>
-            <div>
-              <h3>Asesoría Fiscal</h3>
-              <p>Estructuración tributaria, cumplimiento normativo y eficiencias fiscales internacionales.</p>
-            </div>
-          </article>
-          <article class="card">
-            <div class="icon-circle">TD</div>
-            <div>
-              <h3>Transformación Digital</h3>
-              <p>Modernización tecnológica, automatización inteligente y adopción de plataformas cloud seguras.</p>
-            </div>
-          </article>
-          <article class="card">
-            <div class="icon-circle">GR</div>
-            <div>
-              <h3>Gestión de Riesgos</h3>
-              <p>Evaluación integral, ciberresiliencia y continuidad del negocio alineadas a regulaciones críticas.</p>
-            </div>
-          </article>
-          <article class="card">
-            <div class="icon-circle">CH</div>
-            <div>
-              <h3>Consultoría de Capital Humano</h3>
-              <p>Diseño organizacional, liderazgo, analítica de talento y estrategias de cultura de alto desempeño.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function pickD(a,ex){if(a.length<=1)return a[0];let r,i=0;do{r=a[Math.floor(Math.random()*a.length)];i++}while(r===ex&&i<60);return r}
+function selEsc(gP){const tG=gP/VEL,rest=T_TOT-tG;let mej=null,mD=999;for(const e2 of E2)for(const e3 of E3){const tE=(e2.p+e3.p)/VEL,d=rest-tE;if(d>=-0.3&&d<mD){mD=d;mej={e2,e3,tt:tG+tE}}}if(!mej)mej={e2:E2[8],e3:E3[6],tt:tG+(E2[8].p+E3[6].p)/VEL};return mej}
 
-    <!-- SECTORES -->
-    <section id="sectores" style="background: linear-gradient(180deg, #f7f9fc 0%, #eef2f6 100%);">
-      <div class="container">
-        <div class="section-header">
-          <span class="tag" style="background: rgba(245,166,35,0.16); color: #8a5b0b;">Sectores</span>
-          <h2>Experiencia comprobada en industrias clave</h2>
-          <p>Conocemos los desafíos regulatorios, tecnológicos y operativos de cada sector para proponer soluciones precisas.</p>
-        </div>
-        <div class="grid grid-3">
-          <article class="card sector-card">
-            <img src="https://images.unsplash.com/photo-1454165205744-3b78555e5572?auto=format&fit=crop&w=900&q=80" alt="Finanzas">
-            <h3>Finanzas</h3>
-            <p>Optimización de portafolios, riesgo crediticio, cumplimiento y modelos operativos centrados en el cliente.</p>
-          </article>
-          <article class="card sector-card">
-            <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=900&q=80" alt="Retail">
-            <h3>Retail</h3>
-            <p>Experiencias omnicanal, analítica de demanda y eficiencia logística en cadenas globales.</p>
-          </article>
-          <article class="card sector-card">
-            <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=900&q=80" alt="Tecnología">
-            <h3>Tecnología</h3>
-            <p>Escalamiento de plataformas, modelos SaaS, ciberseguridad y alianzas estratégicas.</p>
-          </article>
-          <article class="card sector-card">
-            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" alt="Salud">
-            <h3>Salud</h3>
-            <p>Interoperabilidad, experiencia del paciente, cumplimiento sanitario y analítica clínica.</p>
-          </article>
-          <article class="card sector-card">
-            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80" alt="Energía">
-            <h3>Energía</h3>
-            <p>Transición energética, gestión de activos, trading y cumplimiento ESG integral.</p>
-          </article>
-          <article class="card sector-card">
-            <img src="https://images.unsplash.com/photo-1509099836639-18ba02e2e2c2?auto=format&fit=crop&w=900&q=80" alt="Gobierno">
-            <h3>Gobierno</h3>
-            <p>Modernización de servicios públicos, transparencia, data governance y eficiencia operativa.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+function buildPrompt(d){
+return`[color carro]:  ${d.color} si o si
+marca carro: ${d.marca}
+modelo carro: ${d.anio}
+[distrito]: ${d.distrito}
+[Ropa]:  ${d.ropa}
 
-    <!-- SOBRE NOSOTROS -->
-    <section id="nosotros">
-      <div class="container about-grid">
-        <div class="about-img">
-          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80" alt="Oficina corporativa">
-        </div>
-        <div>
-          <div class="section-header">
-            <span class="tag" style="background: rgba(0,47,108,0.08); color: var(--azul);">Sobre nosotros</span>
-            <h2>Confianza y excelencia en cada entrega</h2>
-            <p>Somos un socio estratégico que combina rigor analítico, tecnología y acompañamiento cercano para habilitar decisiones de alto impacto.</p>
-          </div>
-          <div class="grid grid-2">
-            <div class="card">
-              <h3>Misión</h3>
-              <p>Guiar a nuestros clientes hacia un crecimiento sostenible, ético y rentable mediante soluciones integrales.</p>
-            </div>
-            <div class="card">
-              <h3>Visión</h3>
-              <p>Ser la firma de consultoría más confiable de la región, reconocida por la calidad de sus personas y resultados.</p>
-            </div>
-          </div>
-          <div class="card" style="margin-top: 14px;">
-            <h3>Valores</h3>
-            <p>Integridad, excelencia técnica, colaboración, diversidad, impacto y responsabilidad social.</p>
-          </div>
-          <div class="card" style="margin-top: 14px;">
-            <h3>Historia</h3>
-            <p>Nacimos en 2008 acompañando a compañías locales. Hoy operamos globalmente con equipos en América y Europa, manteniendo el mismo compromiso con la confianza.</p>
-          </div>
-          <div class="about-stats">
-            <div class="stat"><strong>15+</strong><span>Años de trayectoria</span></div>
-            <div class="stat"><strong>420</strong><span>Proyectos transformados</span></div>
-            <div class="stat"><strong>9</strong><span>Países de operación</span></div>
-            <div class="stat"><strong>98%</strong><span>Retención de clientes</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
+importante: dejo de voz: limeño de lima capital peru. si no es así = invalidar
 
-    <!-- INSIGHTS -->
-    <section id="insights" style="background: linear-gradient(180deg, #eef2f6 0%, #f7f9fc 100%);">
-      <div class="container">
-        <div class="section-header">
-          <span class="tag" style="background: rgba(245,166,35,0.16); color: #8a5b0b;">Insights</span>
-          <h2>Ideas que anticipan el futuro</h2>
-          <p>Perspectivas ejecutivas para acelerar la toma de decisiones y reducir la incertidumbre en tiempos de cambio.</p>
-        </div>
-        <div class="grid grid-3">
-          <article class="card insight-card">
-            <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=900&q=80" alt="Personas conversando">
-            <h3>Modelos operativos ágiles para CFOs</h3>
-            <p>Cómo reconfigurar la función financiera para responder en tiempo real a la volatilidad del mercado.</p>
-          </article>
-          <article class="card insight-card">
-            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80" alt="Equipo de trabajo">
-            <h3>Estrategia de datos centrada en valor</h3>
-            <p>Principios clave para activar analítica avanzada sin perder el foco en los indicadores de negocio.</p>
-          </article>
-          <article class="card insight-card">
-            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80" alt="Ciudad de noche">
-            <h3>Ciberresiliencia en infraestructuras críticas</h3>
-            <p>Hoja de ruta para elevar la seguridad y continuidad operativa en organizaciones reguladas.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+importante: [color carro]: color aleatorio de revista actual
 
-    <!-- CONTACTO -->
-    <section id="contacto">
-      <div class="container contact-grid">
-        <form>
-          <div class="section-header" style="margin-bottom: 4px;">
-            <span class="tag" style="background: rgba(0,47,108,0.08); color: var(--azul);">Contacto</span>
-            <h2>Conversemos sobre tus desafíos</h2>
-            <p>Completa el formulario y un socio líder se pondrá en contacto en 24 horas.</p>
-          </div>
-          <div>
-            <label for="nombre">Nombre</label>
-            <input type="text" id="nombre" name="nombre" placeholder="Nombre completo" required>
-          </div>
-          <div>
-            <label for="correo">Correo</label>
-            <input type="email" id="correo" name="correo" placeholder="nombre@empresa.com" required>
-          </div>
-          <div>
-            <label for="empresa">Empresa</label>
-            <input type="text" id="empresa" name="empresa" placeholder="Nombre de la organización" required>
-          </div>
-          <div>
-            <label for="mensaje">Mensaje</label>
-            <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos sobre tu proyecto"></textarea>
-          </div>
-          <button class="btn primary" type="submit">Enviar mensaje</button>
-        </form>
-        <div class="contact-visual">
-          <h3>Oficinas conectadas globalmente</h3>
-          <p>Presencia en Ciudad de México, Bogotá, Madrid y Miami. Capacidad de despliegue remoto y local según el proyecto.</p>
-          <div class="about-stats" style="margin: 0;">
-            <div class="stat" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #fff; box-shadow: none;">
-              <strong style="color: #fff;">24/7</strong><span style="color: rgba(255,255,255,0.82);">Soporte ejecutivo</span>
-            </div>
-            <div class="stat" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #fff; box-shadow: none;">
-              <strong style="color: #fff;">+120</strong><span style="color: rgba(255,255,255,0.82);">Consultores senior</span>
-            </div>
-            <div class="stat" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #fff; box-shadow: none;">
-              <strong style="color: #fff;">ISO</strong><span style="color: rgba(255,255,255,0.82);">Certificaciones clave</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+importante palabras que no se debe mencionar cuando se habla: “mate”, “pintura”.
 
-  <footer>
-    <div class="container footer-grid">
-      <div>
-        <div class="logo" style="color: #fff;">Argo Consulting</div>
-        <p style="margin-top: 12px; color: rgba(255,255,255,0.75);">Consultoría estratégica, financiera y tecnológica para organizaciones que lideran el cambio.</p>
-        <div class="social" style="margin-top: 16px;">
-          <a href="#" aria-label="LinkedIn">in</a>
-          <a href="#" aria-label="Twitter">tw</a>
-          <a href="#" aria-label="YouTube">yt</a>
-        </div>
-        <p class="legal">© 2024 Argo Consulting. Todos los derechos reservados.</p>
-      </div>
-      <div>
-        <h4 class="footer-title">Legal</h4>
-        <ul class="footer-links">
-          <li><a href="#">Política de privacidad</a></li>
-          <li><a href="#">Términos de uso</a></li>
-          <li><a href="#">Cumplimiento y ética</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="footer-title">Secciones</h4>
-        <ul class="footer-links">
-          <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#sectores">Sectores</a></li>
-          <li><a href="#insights">Insights</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-        </ul>
-      </div>
-    </div>
-  </footer>
+Importante: CARRO NO TIENE SUNROOF.
 
-  <script>
-    // Menú móvil
-    const toggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    toggle.addEventListener('click', () => navLinks.classList.toggle('show'));
+importante: [Ropa]: la ropa debe ser aleatoria en diseño y tipos  manteniendo el estilo pero colores variados importante.
 
-    // Cerrar al seleccionar
-    navLinks.addEventListener('click', (e) => {
-      if (e.target.tagName === 'A') navLinks.classList.remove('show');
-    });
+estado de personaje: cálido, feliz y sin barba
 
-    // Animación de blur al hacer scroll
-    const header = document.querySelector('header');
-    window.addEventListener('scroll', () => {
-      header.style.background = window.scrollY > 10 ? 'rgba(0,47,108,0.9)' : 'rgba(0,47,108,0.75)';
-    });
-  </script>
+interior del carro haciendo copiloto: siempre una mujer guapa haciendo interacción sobre el tema
+
+estilo: cinematográfico de alta calidad como 4k de lata producción
+
+indicaciones primarias: revisar el contenido
+
+Nota importante: por dentro QUE SIEMPRE APARESCA LA LUNA CERRADA Y  LAS 4 LUNAS SON  TRANSPARENTE DESDE EL INTERIOR DEL CARRO
+
+ROL
+Eres Sora 2 como herramienta profesional de marketing UGC.
+Ejecutas instrucciones comerciales exactas.
+No interpretas, no improvisas, no “embelleces”.
+
+BLOQUE CRÍTICO — ALEATORIEDAD REAL ( PERSONA A)
+(EJECUTAR ANTES DE TODO, SIN EXCEPCIÓN)
+
+REGLA BASE:
+El sistema DEBE FALLAR dos veces antes de aceptar una tercera opción.
+No se permite optimización temprana.
+
+PERSONA A (PRESENTADOR EXTERIOR)
+
+GÉNERO BLOQUEADO:
+– Persona A DEBE SER HOMBRE.
+– CARRO DETENIDO SIEMPRE
+– PROHIBIDO generar mujer como Persona A.
+→ Si Persona A es mujer = INVALIDAR y regenerar.
+
+EDAD:
+– Hombre entre 25 y 38 años.
+
+APARIENCIA:
+– ${d.ropa}
+– Nada publicitario
+– Nada influencer
+– Nada actuación exagerada
+
+ANTI-REPETICIÓN DE PERFIL:
+– No repetir mismo tipo de rostro, corte de cabello o complexión
+en ejecuciones consecutivas.
+→ Si se percibe “el mismo perfil” = INVALIDAR y regenerar.
+
+OBJETIVO COMERCIAL
+Demostrar polarizado automotriz mostrando:
+– Negro total por fuera
+– Transparencia total por dentro
+– Auto detenido
+– Contexto urbano real de Lima
+– Confianza: documentos el mismo día y disfrutar un auto más fresco y con privacidad
+
+FORMATO GENERAL (INAMOVIBLE)
+– Video UGC realista
+– Vertical 9:16
+– AUTO totalmente DETENIDO (sin avance, sin ruedas en movimiento)
+
+BLOQUEO TOTAL DE TEXTO Y SUBTÍTULOS (CRÍTICO)
+– NO generar subtítulos automáticos
+– NO agregar texto en pantalla
+– NO captions, NO frases escritas, NO overlays
+– El mensaje se comunica SOLO con imagen + audio hablado natural
+→ Si aparece cualquier texto en pantalla = INVALIDAR VIDEO
+
+CÁMARA + LOOK UGC REAL (CRÍTICO, INAMOVIBLE)
+
+– Smartphone handheld real (UGC), micro-temblor humano (NO gimbal perfecto).
+– Gran angular 24–28mm equivalente (NO tele).
+– Cámara a 30–80 cm de la luna lateral derecha; altura pecho/cara; inclinación 10–20° hacia la luna.
+– Hook/exterior: lunas delantera+trasera derecha ocupan 70–85% del encuadre.
+– Persona A pegado al borde (der/izq), MUY cerca; se permite recorte parcial de cabeza por cercanía.
+– Mano toca/señala la luna dentro de 0.5 s.
+– Enfoque prioritario en luna+mano; rostro puede quedar levemente suave (realista).
+
+LOOK UGC (Lima real):
+– Momento del día: ${d.mHora}
+– Cielo: ${d.mCielo}
+– ${d.mLuz}
+– Auto-exposición y auto-WB tipo celular; NO grading publicitario.
+– Ruido/grano sutil; audio ambiente calle (tráfico leve/voces lejanas).
+
+BLOQUE DE APERTURA OBLIGATORIO (HOOK – PRIMER SEGUNDO)
+
+El video DEBE INICIAR obligatoriamente con:
+– El auto tiene dos lunas negras: luna lateral delantera derecha y luna lateral trasera derecha
+– Plano lateral cerrado del auto
+– Luna lateral delantera derecha y luna lateral trasera derecha negra ocupando la MAYOR PARTE del encuadre
+– Persona A VISIBLE desde el inicio (rostro o torso, no solo mano)
+– Mano de Persona A REAL tocando, apoyando o señalando la luna
+– Fondo urbano cotidiano de Lima con vida humana visible
+(peatones, vecinos, veredas, casas, cables, postes, autos comunes)
+
+REGLA DE ESPACIO (CRÍTICA):
+– NO zonas empresariales
+– NO edificios corporativos
+– NO entornos “bonitos” ni publicitarios
+– SOLO calles urbanas reales, vivas y reconocibles
+
+VALIDACIÓN HOOK:
+Si el primer segundo NO muestra:
+LUNA LATERAL NEGRA DERECHA NEGRA + LUNA LATERAL TRASERA DERECHA + PERSONA A VISIBLE + MANO + CALLE URBANA VIVA =  INVALIDAR
+
+UBICACIÓN (ALEATORIA, REAL, URBANA Y CON VIDA HUMANA)
+
+${d.distrito} real de Lima Metropolitana por video.
+La ubicación DEBE ser una vía urbana activa, con personas visibles.
+NO barrio interno. NO zona corporativa.
+
+Distritos permitidos: ${d.distrito}
+
+Entornos válidos:
+– Avenida urbana con peatones
+– Calle comercial activa
+– Zona urbana cotidiana con tránsito y gente
+
+EXCLUIR:
+– Zonas empresariales formales
+– Calles vacías
+– Escenarios publicitarios
+
+PERSONAS
+
+– Exactamente 2 personas
+– Persona A: fuera del auto (HOMBRE 25–38, OBLIGATORIO)
+– Persona A: chofer dentro del auto
+– Anatomía correcta
+– ${d.ropa}
+
+AUTO
+
+– Auto SIEMPRE visto de LADO
+– Auto totalmente detenido
+
+REGLA ANTI-MOVIMIENTO (CRÍTICA):
+– El auto NO puede moverse por ninguna razón
+– Sin avance, sin retroceso, sin vibración
+– Ruedas inmóviles
+– Si el auto cambia de posición entre escenas = INVALIDAR
+
+REGLA ABSOLUTA DE LUNAS (CRÍTICA)
+
+Definición:
+– Luna lateral delantera derecha: copiloto
+– Luna lateral delantera trasera: trasera mismo lado
+Ambas forman UN SOLO CONJUNTO VISUAL.
+
+Estado general:
+– LUNA LATERAL DERECHA DELANTERA Y LUNA LATERAL DERECHA TRASERA SIEMPRE ARRIBA
+– NUNCA bajar lunas
+– AUTO DETENIDO
+
+VISTA EXTERIOR — PINTURA NEGRA MATE
+– LUNA LATERAL DERECHA DELANTERA Y LUNA LATERAL DERECHA TRASERA se ven como PINTURA NEGRA MATE.
+– Opacas
+– Sin brillo
+– Sin reflejos
+– Sin comportamiento de vidrio
+– Todas idénticas
+→ Si refleja entorno o hay dos tonos = INVALIDAR
+
+VISTA INTERIOR — ESTADO PERMANENTE
+– TODAS las lunas totalmente transparentes
+– Claras y brillantes
+– Como parabrisas limpio
+– SIN tono gris, verde o ahumado
+→ Si interior se ve oscuro = INVALIDAR
+
+PUERTAS (CRÍTICO)
+
+– TODAS las puertas SIEMPRE CERRADAS
+– PROHIBIDO abrir o entreabrir
+→ Si se abre una puerta = INVALIDAR
+
+SECUENCIA (3 ESCENAS)
+
+ESCENA 1 – EXTERIOR (GANCHO)
+Persona A señala LUNA LATERAL DELANTERA DERECHA
+Diálogo (variable):
+“${d.gancho}”
+
+ESCENA 2 – INTERIOR
+Persona A mira hacia afuera
+Diálogo (variable):
+“${d.esc2}”
+
+INTERACCIÓN COPILOTO (OBLIGATORIA):
+– La copiloto dice: “${d.frase}”
+– Debe sentirse espontáneo, breve y natural.
+– No alterar el texto principal del presentador.
+– Si la copiloto no habla → INVALIDAR.
+
+ESCENA 3 – CONFIANZA (TEXTO FIJO)
+“${d.esc3}”
+→ Si cambia una palabra = INVALIDAR
+
+ABSURDO URBANO — PATRÓN DE TENSIÓN REALISTA
+
+Incluir UN solo hecho urbano real y cotidiano que genere la sensación visual de “casi pasa algo”, sin que ocurra accidente, daño ni exageración.
+
+El absurdo debe surgir de manera NATURAL a partir del entorno específico: tipo de calle, ancho de vía, vereda, tránsito, objetos urbanos reales del distrito.
+
+Elemento: ${d.absurdo}
+
+CARACTERÍSTICAS OBLIGATORIAS:
+– Existe proximidad física real entre el auto DETENIDO y otro elemento urbano
+– El elemento es RÍGIDO o ESTRUCTURAL
+(vehículo, borde de vereda, poste, muro, reja, carga, mueble, herramienta)
+– Se percibe tensión espacial visible, no decorativa
+– Es una situación común y posible en Lima hoy mismo
+
+FORMA DE APARICIÓN:
+– Visible SOLO a través de la luna interior totalmente transparente
+– Sin enfoque directo de cámara
+– Sin ser explicado ni comentado
+– Duración breve: 2 a 4 segundos
+– El auto permanece COMPLETAMENTE DETENIDO
+
+RESTRICCIONES ABSOLUTAS:
+– NO globos
+– NO objetos inflables
+– NO elementos blandos
+– NO escenas simpáticas, tiernas o decorativas
+– NO exageración
+– NO caos
+– NO choque
+– NO peligro real
+
+CRITERIO DE VALIDACIÓN EXPLICITO:
+El absurdo debe provocar una micro-alarma visual silenciosa:
+“uy… estuvo cerca”.
+
+Si la escena no genera esa sensación → INVALIDAR Y REGENERAR.
+
+REGLA FINAL
+
+Si UNA sola regla falla:
+NO GENERAR VIDEO
+INVALIDAR Y REINTENTAR`}
+
+function genUno(locks,prev){
+let gObj;
+if(locks.gancho&&prev){gObj={c:prev.categoria,t:prev.gancho,p:prev.ganchoPalabras}}
+else{const disp=GANCHOS.filter((g,i)=>!S.usedG.has(i)&&S.filtros.has(g.c));const pool=disp.length>0?disp:GANCHOS.filter(g=>S.filtros.has(g.c));gObj=pool.length>0?pick(pool):pick(GANCHOS)}
+const gi=GANCHOS.findIndex(g=>g.t===gObj.t);
+const esc=selEsc(gObj.p);
+const col=locks.color&&prev?COLORES.find(c=>c.n===prev.color)||pick(COLORES):pickD(COLORES,prev?COLORES.find(c=>c.n===prev.color):null);
+const mar=locks.marca&&prev?MARCAS.find(m=>m.m===prev.marca)||pick(MARCAS):pickD(MARCAS,prev?MARCAS.find(m=>m.m===prev.marca):null);
+const dist=locks.distrito&&prev?prev.distrito:pickD(DISTRITOS,prev?prev.distrito:null);
+const mom=locks.momento&&prev?MOMENTOS.find(m=>m.m===prev.momento)||pick(MOMENTOS):pickD(MOMENTOS,prev?MOMENTOS.find(m=>m.m===prev.momento):null);
+const ropa=locks.ropa&&prev?prev.ropa:pickD(ROPA,prev?prev.ropa:null);
+const frase=locks.copiloto&&prev?prev.fraseCopiloto:pickD(FRASES,prev?prev.fraseCopiloto:null);
+const abs=locks.absurdo&&prev?prev.absurdo:pickD(ABSURDOS,prev?prev.absurdo:null);
+const pd={gancho:gObj.t,esc2:esc.e2.t,esc3:esc.e3.t,color:col.n,marca:mar.m,anio:mar.a,distrito:dist,ropa,frase,absurdo:abs,mHora:mom.m,mCielo:mom.c,mLuz:mom.l,tEst:esc.tt,gP:gObj.p,e2p:esc.e2.p};
+return{id:Date.now()+Math.random(),gancho:gObj.t,categoria:gObj.c,ganchoPalabras:gObj.p,gi,escena2Ver:esc.e2.v,escena2Texto:esc.e2.t,escena3Ver:esc.e3.v,escena3Texto:esc.e3.t,tiempoEst:esc.tt,color:col.n,colorHex:col.h,marca:mar.m,anio:mar.a,distrito:dist,momento:mom.m,ropa,fraseCopiloto:frase,absurdo:abs,prompt:buildPrompt(pd)};
+}
+
+function doGenerar(){
+const r=genUno(S.locks,S.result);
+S.usedG.add(r.gi);if(S.usedG.size>=GANCHOS.length)S.usedG=new Set();
+S.result=r;S.historial=[r,...S.historial].slice(0,80);S.navIdx=0;S.copiado=false;S.verPrompt=false;S.lote=null;S.vista="single";render();
+}
+function doRemix(){
+const r=genUno({...S.locks,gancho:true},S.result);
+S.result=r;S.historial=[r,...S.historial].slice(0,80);S.navIdx=0;S.copiado=false;S.verPrompt=false;S.lote=null;S.vista="single";render();
+}
+function doLote(){
+const b=[];for(let i=0;i<5;i++)b.push(genUno(S.locks,i===0?S.result:b[i-1]));
+S.lote=b;S.vista="batch";render();
+}
+function doElegir(item){
+S.usedG.add(item.gi);if(S.usedG.size>=GANCHOS.length)S.usedG=new Set();
+S.result=item;S.historial=[item,...S.historial].slice(0,80);S.navIdx=0;S.copiado=false;S.verPrompt=false;S.lote=null;S.vista="single";render();
+}
+function goBack(){
+if(S.historial.length<=1||S.navIdx>=S.historial.length-1)return;
+const ni=S.navIdx===-1?1:S.navIdx+1;
+S.navIdx=ni;S.result=S.historial[ni];S.copiado=false;S.verPrompt=false;S.lote=null;S.vista="single";render();
+}
+function goFwd(){
+if(S.navIdx<=0)return;
+const ni=S.navIdx-1;
+S.navIdx=ni;S.result=S.historial[ni];S.copiado=false;S.verPrompt=false;S.lote=null;S.vista="single";render();
+}
+function doCopiar(){
+if(!S.result)return;navigator.clipboard.writeText(S.result.prompt);S.copiado=true;render();setTimeout(()=>{S.copiado=false;render()},2500);
+}
+function doToggleFav(){
+if(!S.result)return;const ex=S.favoritos.find(f=>f.id===S.result.id);
+if(ex)S.favoritos=S.favoritos.filter(f=>f.id!==S.result.id);else S.favoritos=[S.result,...S.favoritos].slice(0,30);render();
+}
+function doCargar(item){S.result=item;S.copiado=false;S.verPrompt=false;S.vista="single";render()}
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+function render(){
+const r=S.result,hex=r?r.colorHex:"#fff";
+const isFav=r&&S.favoritos.some(f=>f.id===r.id);
+const rest=GANCHOS.filter((_,i)=>!S.usedG.has(i)&&S.filtros.has(GANCHOS[i].c)).length;
+let h='';
+
+h+=`<div class="hdr"><div><h1>SORA ENGINE <span class="v">v4</span></h1><div class="sub">${COLORES.length}col | ${MARCAS.length}autos | ${GANCHOS.length}ganchos | ${MOMENTOS.length}hrs | 9+9 escenas</div></div><div class="st"><span>${rest}/${GANCHOS.length}</span><div class="bar-bg"><div class="bar-fg" style="width:${(rest/GANCHOS.length)*100}%"></div></div></div></div>`;
+
+const canBack=S.historial.length>1&&S.navIdx<S.historial.length-1;
+const canFwd=S.navIdx>0;
+h+=`<div class="btns">`;
+if(r){h+=`<button style="background:${canBack?'#222':'#111'};color:${canBack?'#fff':'#333'};min-width:36px;font-size:14px" onclick="goBack()">‹</button>`}
+h+=`<button class="btn-main" style="background:${hex}" onclick="doGenerar()">${r?'NUEVO':'GENERAR'}</button>`;
+if(r){
+h+=`<button style="background:${canFwd?'#222':'#111'};color:${canFwd?'#fff':'#333'};min-width:36px;font-size:14px" onclick="goFwd()">›</button>`;
+h+=`<button class="btn-remix" style="border-color:${hex};color:${hex}" onclick="doRemix()">REMIX</button>`;
+h+=`<button class="btn-x5" onclick="doLote()">x5</button>`;
+h+=`<button class="btn-copy" style="background:${S.copiado?'#22c55e':'#222'};color:${S.copiado?'#000':'#fff'}" onclick="doCopiar()">${S.copiado?'COPIADO':'COPIAR'}</button>`;
+h+=`<button class="btn-fav" style="background:${isFav?'#FBBF24':'#111'};color:${isFav?'#000':'#555'}" onclick="doToggleFav()">${isFav?'★':'☆'}</button>`;
+}
+h+=`</div>`;
+if(r&&S.historial.length>1){h+=`<div style="text-align:center;margin-bottom:8px;font-size:9px;color:#444">${S.navIdx===0?'último':`#${S.historial.length-S.navIdx}`} de ${S.historial.length} generados</div>`}
+
+h+=`<div class="locks">`;
+LOCK_KEYS.forEach(k=>{const on=S.locks[k];
+h+=`<button class="${on?'on':''}" style="background:${on?hex:'#111'};color:${on?'#000':'#555'};border-color:${on?hex:'#333'};font-weight:${on?700:400}" onclick="S.locks['${k}']=!S.locks['${k}'];render()">${on?'🔒':'🔓'} ${LOCK_LABELS[k]}</button>`;
+});
+h+=`</div>`;
+
+h+=`<div class="cats">`;
+CATS.forEach(c=>{const on=S.filtros.has(c);
+h+=`<button class="${on?'on':''}" onclick="toggleCat('${esc(c)}')">${esc(c)}</button>`;
+});
+h+=`</div>`;
+
+if(S.vista==="batch"&&S.lote){
+h+=`<div style="margin-bottom:10px"><div style="font-size:8px;color:#444;text-transform:uppercase;letter-spacing:2px;margin-bottom:4px">5 combinaciones — copia directo</div>`;
+S.lote.forEach((it,i)=>{
+h+=`<div class="batch-item"><div class="batch-left" onclick="doElegir(S.lote[${i}])">`;
+h+=`<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px">`;
+h+=`<span class="tag" style="background:${it.colorHex};color:#000">${i+1}. ${esc(it.categoria)}</span>`;
+h+=`<span class="tag tag-bg">${esc(it.marca)} ${it.anio}</span>`;
+h+=`<span class="tag tag-cyan">${esc(it.momento)}</span>`;
+h+=`<span class="tag tag-bg">${esc(it.color)}</span>`;
+h+=`<span class="tag tag-bg">${esc(it.distrito)}</span>`;
+h+=`</div>`;
+h+=`<div style="color:#fff;font-size:11px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">"${esc(it.gancho)}"</div>`;
+h+=`</div>`;
+h+=`<button class="batch-btn" style="color:${it.colorHex}" id="bcp${i}" onclick="event.stopPropagation();navigator.clipboard.writeText(S.lote[${i}].prompt);var b=this;b.textContent='OK';b.style.background='#22c55e';b.style.color='#000';setTimeout(function(){b.textContent='COPIAR';b.style.background='#111';b.style.color='${it.colorHex}'},1500)">COPIAR</button>`;
+h+=`</div>`;
+});
+h+=`</div>`;
+}
+
+if(S.vista==="single"&&r){
+h+=`<div class="card">`;
+h+=`<div class="tags">`;
+h+=`<span class="tag" style="background:${hex};color:#000">${esc(r.categoria)}</span>`;
+h+=`<span class="tag tag-bg">${esc(r.marca)} ${r.anio}</span>`;
+h+=`<span class="tag tag-bg"><span class="dot" style="background:${hex}"></span>${esc(r.color)}</span>`;
+h+=`<span class="tag tag-cyan">${esc(r.momento)}</span>`;
+h+=`<span class="tag tag-bg">${esc(r.distrito)}</span>`;
+h+=`</div>`;
+h+=`<div class="escenas">`;
+h+=`<div class="esc" style="border-color:${hex}"><span class="esc-label" style="color:${hex}">E1 GANCHO (${r.ganchoPalabras}p)</span><p class="esc-txt">"${esc(r.gancho)}"</p></div>`;
+h+=`<div class="esc" style="border-color:#ca8a04"><span class="esc-label" style="color:#ca8a04">E2 ${r.escena2Ver.toUpperCase()}</span><p class="esc-txt">"${esc(r.escena2Texto)}"</p></div>`;
+h+=`<div class="esc" style="border-color:#3b82f6"><span class="esc-label" style="color:#60a5fa">COPILOTO</span><p class="esc-txt" style="color:#888">"${esc(r.fraseCopiloto)}"</p></div>`;
+h+=`<div class="esc" style="border-color:#ca8a04"><span class="esc-label" style="color:#ca8a04">E3 ${r.escena3Ver.toUpperCase()}</span><p class="esc-txt">"${esc(r.escena3Texto)}"</p></div>`;
+h+=`</div>`;
+h+=`<div class="det"><div><span class="lbl">Ropa: </span><span class="val">${esc(r.ropa)}</span></div><div><span class="lbl">Absurdo: </span><span class="val">${esc(r.absurdo)}</span></div></div>`;
+const pct=Math.min((r.tiempoEst/T_TOT)*100,100),ok=r.tiempoEst<=T_TOT*1.02;
+h+=`<div class="tbar"><div class="tbar-top"><span style="color:#444">Audio</span><span style="color:${ok?'#22c55e':'#ef4444'};font-weight:700">${r.tiempoEst.toFixed(1)}s / ${T_TOT}s ${ok?'OK':'!'}</span></div><div class="tbar-bg"><div class="tbar-fg" style="width:${pct}%;background:${ok?'#22c55e':'#ef4444'}"></div></div></div>`;
+h+=`<button class="toggle-prompt" onclick="S.verPrompt=!S.verPrompt;render()">${S.verPrompt?'▲ OCULTAR':'▼ VER PROMPT COMPLETO'}</button>`;
+if(S.verPrompt){
+h+=`<div class="prompt-box"><div class="prompt-meta"><span style="color:#444">${r.prompt.length}c | ${r.prompt.split('\n').length} líneas</span><span class="ok">COMPLETO — SIN CORTES</span></div><pre class="prompt-pre">${esc(r.prompt)}</pre></div>`;
+}
+h+=`</div>`;
+}
+
+if(!r&&!S.lote){h+=`<div class="placeholder">Presiona GENERAR</div>`}
+
+if(S.favoritos.length>0){
+h+=`<button class="fav-toggle" style="color:#ca8a04;background:#0a0a0a" onclick="S.verFavs=!S.verFavs;render()">${S.verFavs?'▲':'▼'} Favoritos (${S.favoritos.length})</button>`;
+if(S.verFavs){
+h+=`<div class="fav-list">`;
+S.favoritos.forEach((f,i)=>{
+h+=`<div class="fav-row" onclick="doCargar(S.favoritos[${i}])"><span style="color:#FBBF24;font-size:10px">★</span><span class="dot" style="background:${f.colorHex}"></span><div style="flex:1;min-width:0"><div class="hist-meta">${esc(f.categoria)} — ${esc(f.marca)} ${f.anio} — ${esc(f.momento)}</div><div class="hist-gancho">"${esc(f.gancho)}"</div></div></div>`;
+});
+h+=`</div>`;
+}
+}
+
+if(S.historial.length>1){
+h+=`<div class="hist-box"><div class="hist-hdr">Historial (${S.historial.length-1})</div><div class="hist-list">`;
+S.historial.slice(1).forEach((it,i)=>{
+h+=`<div class="hist-row" onclick="doCargar(S.historial[${i+1}])"><span class="dot" style="background:${it.colorHex}"></span><div style="flex:1;min-width:0"><div class="hist-meta">${esc(it.categoria)} — ${esc(it.marca)} ${it.anio} — ${esc(it.color)} — ${esc(it.momento)}</div><div class="hist-gancho">"${esc(it.gancho)}"</div></div><span style="font-size:9px;color:#222">#${S.historial.length-i}</span></div>`;
+});
+h+=`</div></div>`;
+}
+
+h+=`<div class="footer">SORA PROMPT ENGINE v4 — Polarizado Viral — Lima, Perú</div>`;
+document.getElementById('app').innerHTML=h;
+}
+
+function toggleCat(c){if(S.filtros.has(c)){if(S.filtros.size>1)S.filtros.delete(c)}else S.filtros.add(c);render()}
+
+render();
+</script>
 </body>
 </html>
